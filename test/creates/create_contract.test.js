@@ -7,14 +7,29 @@ const appTester = zapier.createAppTester(App);
 zapier.tools.env.inject();
 
 describe('creates.create_contract', () => {
-  it('should run', async () => {
-    const bundle = { inputData: {} };
+  it('should create a contract', async () => {
+    const bundle = {
+      authData: { api_key: process.env.API_KEY },
+      inputData: {
+        template_id: '6eaa0583-2cde-42d2-bf3e-2fe9b0808f3e',
+        title: 'Test Contract from Zapier CLI',
+        signers__name: ['Jane Doe'],
+        signers__email: ['jane@example.com'],
+        signers__signing_order: [1],
+        placeholder_field_name: 'contract-body',
+        markdown: '## Test Agreement\n\nThis is a test contract.',
+        save_as_draft: 'yes',
+        test: 'yes',
+      },
+    };
 
-    const results = await appTester(
+    const result = await appTester(
       App.creates['create_contract'].operation.perform,
       bundle,
     );
-    expect(results).toBeDefined();
-    // TODO: add more assertions
+    expect(result).toBeDefined();
+    expect(result.data).toBeDefined();
+    expect(result.data.contract).toBeDefined();
+    expect(result.data.contract.title).toBe('Test Contract from Zapier CLI');
   });
 });

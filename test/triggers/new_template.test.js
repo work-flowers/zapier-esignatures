@@ -7,14 +7,20 @@ const appTester = zapier.createAppTester(App);
 zapier.tools.env.inject();
 
 describe('triggers.new_template', () => {
-  it('should run', async () => {
-    const bundle = { inputData: {} };
+  it('should fetch templates', async () => {
+    const bundle = {
+      authData: { api_key: process.env.API_KEY },
+      inputData: {},
+    };
 
     const results = await appTester(
       App.triggers['new_template'].operation.perform,
       bundle,
     );
     expect(results).toBeDefined();
-    // TODO: add more assertions
+    expect(Array.isArray(results)).toBe(true);
+    expect(results.length).toBeGreaterThan(0);
+    expect(results[0]).toHaveProperty('id');
+    expect(results[0]).toHaveProperty('title');
   });
 });
