@@ -1,22 +1,6 @@
-const test = async (z, bundle) => {
-  const options = {
-    url: `https://esignatures.com/api/templates?token=${bundle.authData.api_key}`,
-    method: 'GET',
-    headers: {},
-    params: {},
-    removeMissingValuesFrom: {
-      body: false,
-      params: false,
-    },
-  };
-
-  return z.request(options).then((response) => {
-    const results = response.json;
-
-    // You can do any parsing you need for results here before returning them
-
-    return results;
-  });
+const test = async (z) => {
+  const response = await z.request('https://esignatures.com/api/templates');
+  return response.json;
 };
 
 module.exports = {
