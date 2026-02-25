@@ -304,6 +304,16 @@ const perform = async (z, bundle) => {
     requestBody.save_as_draft = 'yes';
   }
 
+  // CC email addresses
+  const ccEmails = bundle.inputData.cc_email_addresses;
+  if (ccEmails) {
+    const emailArr = Array.isArray(ccEmails) ? ccEmails : [ccEmails];
+    const filtered = emailArr.filter((e) => e);
+    if (filtered.length > 0) {
+      requestBody.cc_email_addresses = filtered;
+    }
+  }
+
   // Test flag
   if (
     bundle.inputData.test === 'yes' ||
@@ -412,6 +422,15 @@ module.exports = {
         type: 'string',
         required: true,
         list: false,
+        altersDynamicFields: false,
+      },
+      {
+        key: 'cc_email_addresses',
+        label: 'CC Email Addresses',
+        type: 'string',
+        helpText: 'Email addresses to CC on the contract',
+        required: false,
+        list: true,
         altersDynamicFields: false,
       },
       {
